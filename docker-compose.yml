@@ -6,6 +6,10 @@ services:
     environment:
       GRACE_SECONDS: "30"   # 重启后原持有区间的暂留时长
       FILE_SIZE: "256"      # 备份镜像大小(仅首次建库时生效)
+      # 核验扫描时每 32 字节的停顿(ms),把 256B 镜像的扫描窗口拉到约 0.8s,
+      # 便于在网页/脚本里演示"扫描期间仍可写入、改写会使核验作废"。
+      # 设为 0 可恢复瞬时扫描;自动化并发自测 test_seal.py 会自带 120ms 节奏。
+      VERIFY_STEP_DELAY_MS: "100"
     volumes:
       - demo-data:/data     # SQLite 落盘,重启后字节与锁表仍在
     restart: unless-stopped
